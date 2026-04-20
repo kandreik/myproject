@@ -1,0 +1,621 @@
+/* ============================================================
+   PERSONAL PAGE · КАТЕРИНА АНДРЕЙКО
+   Editorial Brutalism + Tech Accent
+   ────────────────────────────────────────────────────────────
+   ДВА СТИЛІ ОФОРМЛЕННЯ (класи .light і .dark на <body>):
+   кожен має власну шрифтову пару, палітру і оформлення таблиць
+   ГУМОВА ВЕРСТКА з трьома brekpoints:
+   ≤ 480px — MOBILE | 481-900px — TABLET | ≥ 901px — DESKTOP
+   ============================================================ */
+
+/* -- RESET ------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+img, svg, iframe { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* ============================================================
+   СВІТЛА ТЕМА — класична редакторська естетика
+   Шрифти: Fraunces (заголовки, serif) + Manrope (абзаци, sans)
+   ============================================================ */
+body.light {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Manrope', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --h1-weight: 900;
+  --h2-weight: 900;
+  --h3-weight: 700;
+  --body-weight: 400;
+
+  --bg:          #f3ede4;     /* warm paper */
+  --bg-alt:      #ebe3d5;
+  --ink:         #1a1612;
+  --ink-soft:    #5a5248;
+  --accent:      #d63f2b;     /* vermilion */
+  --accent-2:    #1a4d7a;     /* steel blue */
+  --line:        #1a1612;
+  --card:        #faf5ec;
+
+  /* Оформлення таблиці — світла тема: класична з темним хедером */
+  --table-head:  #1a1612;
+  --table-head-t:#f3ede4;
+  --table-row:   #faf5ec;
+  --table-row-2: #ebe3d5;
+  --table-border:#1a1612;
+  --table-radius: 0;
+
+  --grain-opacity: 0.08;
+  --shadow: 6px 6px 0 var(--line);
+}
+
+/* ============================================================
+   ТЕМНА ТЕМА — технічна, grotesk-геометрична
+   Шрифти: Space Grotesk (заголовки) + IBM Plex Mono (абзаци)
+   ВСЕ ІНАКШЕ: інші шрифти, інші ваги, інше оформлення таблиць
+   ============================================================ */
+body.dark {
+  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-body:    'IBM Plex Mono', 'Courier New', monospace;
+  --font-mono:    'JetBrains Mono', monospace;
+  --h1-weight: 700;    /* легший, бо grotesk */
+  --h2-weight: 700;
+  --h3-weight: 500;
+  --body-weight: 400;
+
+  --bg:          #0d0f14;
+  --bg-alt:      #151821;
+  --ink:         #ece6d9;
+  --ink-soft:    #9a9284;
+  --accent:      #ff6b4a;     /* bright vermilion */
+  --accent-2:    #4fd1c5;     /* tech cyan */
+  --line:        #ece6d9;
+  --card:        #181c28;
+
+  /* Оформлення таблиці — темна тема: інвертована, з акцентом cyan */
+  --table-head:  #4fd1c5;     /* cyan header */
+  --table-head-t:#0d0f14;
+  --table-row:   #181c28;
+  --table-row-2: #1c2130;
+  --table-border:#4fd1c5;     /* cyan межі — відрізняється від світлої теми */
+  --table-radius: 2px;         /* легкий радіус — ще одна відмінність */
+
+  --grain-opacity: 0.04;
+  --shadow: 6px 6px 0 var(--accent-2);
+}
+
+/* -- БАЗОВА ТИПОГРАФІКА ------------------------ */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: var(--body-weight);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+/* Заголовки використовують display-шрифт, який РІЗНИЙ у темах */
+h1 { font-family: var(--font-display); font-weight: var(--h1-weight); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-family: var(--font-display); font-weight: var(--h2-weight); line-height: 1.1;  letter-spacing: -0.02em; }
+h3 { font-family: var(--font-display); font-weight: var(--h3-weight); line-height: 1.2; }
+p  { font-family: var(--font-body); }
+
+/* Різні стилі абзаців у двох темах — КРІМ шрифту, ще й letter-spacing */
+body.light p { letter-spacing: 0; }
+body.dark  p { letter-spacing: -0.01em; }
+
+/* Ще одна деталь: у темній темі заголовки ВЕЛИКИМИ (grotesk ← шапіто) */
+body.dark h1,
+body.dark h2 { text-transform: uppercase; letter-spacing: -0.01em; }
+
+.eyebrow, .section-num, .logo-text, .mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* -- ЗЕРНИСТА ТЕКСТУРА ------------------------- */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' seed='2'/><feColorMatrix values='0 0 0 0 0, 0 0 0 0 0, 0 0 0 0 0, 0 0 0 2 -1'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+body.dark .grain { mix-blend-mode: screen; }
+
+/* -- CONTAINER --------------------------------- */
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  border-bottom: 2px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1rem 0; flex-wrap: wrap;
+}
+.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+.logo-mark {
+  display: inline-grid; place-items: center;
+  width: 2.2rem; height: 2.2rem;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900; font-size: 1.2rem;
+  transform: rotate(-4deg);
+}
+.site-nav ul { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  position: relative; padding: 0.2rem 0;
+  transition: color 0.2s;
+}
+.site-nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.3s ease;
+}
+.site-nav a:hover::after { width: 100%; }
+
+.theme-switch { display: inline-flex; border: 2px solid var(--line); }
+.theme-btn {
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  transition: background 0.2s, color 0.2s;
+}
+.theme-btn + .theme-btn { border-left: 2px solid var(--line); }
+.theme-btn.is-active { background: var(--ink); color: var(--bg); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding: clamp(3rem, 10vw, 8rem) 0 clamp(2rem, 6vw, 5rem);
+  position: relative;
+  border-bottom: 2px solid var(--line);
+}
+.hero::before {
+  content: ''; position: absolute; top: 20%; right: -5%;
+  width: 30vw; height: 30vw; max-width: 400px; max-height: 400px;
+  background: var(--accent); opacity: 0.15; border-radius: 50%;
+  filter: blur(40px); z-index: 0;
+}
+.hero-grid { position: relative; z-index: 1; }
+.hero-meta {
+  display: flex; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.5rem; margin-bottom: 2rem;
+  color: var(--ink-soft);
+}
+.hero-title {
+  font-size: clamp(2.5rem, 11vw, 9rem);
+  margin-bottom: 1.5rem;
+}
+.hero-title-accent { color: var(--accent); font-style: italic; font-weight: 400; }
+body.dark .hero-title-accent { font-style: normal; font-weight: 400; }
+
+.hero-lead {
+  max-width: 48ch; font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--ink-soft); margin-bottom: 2.5rem;
+}
+.hero-contact {
+  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding: 1rem 0; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line);
+  margin-bottom: 2rem;
+}
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.contact-link {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 2rem); font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+  transition: color 0.2s;
+  word-break: break-all;
+}
+.contact-link:hover { color: var(--accent); }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tag {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.85rem; font-weight: 700;
+  background: var(--card);
+  transform: rotate(-1deg);
+}
+.tag:nth-child(2) { transform: rotate(1deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+.tag:nth-child(3) { transform: rotate(-0.5deg); }
+
+/* ============================================================
+   СЕКЦІЯ (базова)
+   ============================================================ */
+.section { padding: clamp(3rem, 8vw, 6rem) 0; border-bottom: 2px solid var(--line); }
+.section-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); position: relative; }
+.section-num {
+  display: inline-block; color: var(--accent); margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.section-title { font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 0.5rem; }
+.section-sub { color: var(--ink-soft); font-family: var(--font-mono); font-size: 0.9rem; }
+
+/* ============================================================
+   MOODS
+   ============================================================ */
+.moods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.mood-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.mood-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--line);
+}
+body.dark .mood-card:hover { box-shadow: 9px 9px 0 var(--accent-2); }
+.mood-img {
+  aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: #fff;
+}
+.mood-img--happy { background: linear-gradient(135deg, #ffb347 0%, #ff6a3d 100%); }
+.mood-img--sad   { background: linear-gradient(135deg, #4a6fa5 0%, #1e3a5f 100%); }
+.mood-img--now   { background: linear-gradient(135deg, #2a2a3a 0%, #1a1a28 100%); }
+.mood-card figcaption { padding: 1.2rem 1.4rem; border-top: 2px solid var(--line); }
+.mood-card h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.mood-card p { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ============================================================
+   ТАБЛИЦЯ — два дуже різних оформлення в темах
+   ============================================================ */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.table-wrap {
+  overflow-x: auto;
+  border: 2px solid var(--table-border);
+  box-shadow: var(--shadow);
+  border-radius: var(--table-radius);
+}
+.data-table { width: 100%; border-collapse: collapse; background: var(--card); min-width: 520px; }
+.data-table thead { background: var(--table-head); color: var(--table-head-t); }
+.data-table th {
+  text-align: left;
+  padding: 1rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.data-table td {
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--table-border);
+  font-family: var(--font-body);
+}
+/* У темній темі — зебра через cyan, у світлій — через warm beige */
+.data-table tbody tr:nth-child(even) { background: var(--table-row-2); }
+.data-table tbody tr:hover { background: var(--accent); color: #fff; transition: background 0.15s; }
+.data-table tbody tr:hover .grade { background: #fff; color: var(--accent); border-color: #fff; }
+.grade {
+  display: inline-block;
+  min-width: 3rem; padding: 0.2rem 0.6rem; text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 2px solid var(--line);
+  transition: all 0.2s;
+}
+.grade--a { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+.grade--b { background: var(--card); }
+body.dark .grade--a { color: #0d0f14; }
+
+/* ============================================================
+   FAVORITES
+   ============================================================ */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.movies-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.movies-list a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem; align-items: baseline;
+  padding: 1.2rem 0;
+  border-bottom: 2px solid var(--line);
+  transition: padding 0.3s, color 0.3s;
+}
+.movies-list a:hover { padding-left: 1rem; color: var(--accent); }
+.movie-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+.movie-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 700; }
+.movie-year { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+
+.favorites-quote {
+  background: var(--ink); color: var(--bg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.quote-mark {
+  position: absolute; top: -0.5rem; left: 1rem;
+  font-family: var(--font-display);
+  font-size: 8rem; line-height: 1;
+  color: var(--accent); font-weight: 900;
+}
+.favorites-quote blockquote { position: relative; z-index: 1; }
+.favorites-quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-style: italic; line-height: 1.35; margin: 2rem 0 1.5rem;
+}
+body.dark .favorites-quote p { font-style: normal; }
+.favorites-quote footer {
+  font-family: var(--font-mono); font-size: 0.85rem;
+  color: var(--accent);
+}
+
+/* ============================================================
+   SLIDESHOW · з реальними NASA-фотографіями
+   ============================================================ */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.slide {
+  flex: 0 0 100%;
+  position: relative;
+  overflow: hidden;
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.75) 100%);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+.slide .credit { opacity: 0.75; font-size: 0.75rem; display: block; margin-top: 0.2rem; }
+
+.slider-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 3rem; height: 3rem;
+  background: var(--bg); color: var(--ink);
+  border: 2px solid var(--line);
+  font-size: 1.8rem; font-weight: 700; line-height: 1;
+  display: grid; place-items: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  z-index: 2;
+}
+.slider-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.slider-btn--prev { left: 1rem; }
+.slider-btn--next { right: 1rem; }
+.slider-dots {
+  position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 0.5rem;
+  z-index: 2;
+}
+.slider-dot {
+  width: 0.7rem; height: 0.7rem;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid #fff;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
+}
+.slider-dot.is-active { background: var(--accent); transform: scale(1.3); border-color: var(--accent); }
+.slider-note {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ============================================================
+   LOCATION
+   ============================================================ */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.location-text p { margin-bottom: 1rem; color: var(--ink-soft); max-width: 55ch; }
+.location-photo {
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+.location-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform 0.6s ease;
+}
+.location-photo:hover img { transform: scale(1.03); }
+.location-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.location-facts li {
+  padding: 1rem;
+  border: 2px solid var(--line);
+  background: var(--card);
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.location-facts strong {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-soft); font-weight: 400;
+}
+.location-facts span {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 900;
+}
+.location-map {
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.location-map iframe { width: 100%; height: 100%; border: 0; filter: contrast(1.05); }
+body.dark .location-map iframe { filter: invert(0.9) hue-rotate(180deg) contrast(0.9); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  padding: 2.5rem 0;
+  background: var(--ink); color: var(--bg);
+  border-top: 2px solid var(--line);
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.footer-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ============================================================
+   🪐 АДАПТИВ — ГУМОВА ВЕРСТКА
+   DESKTOP ≥ 901px  |  TABLET 481-900px  |  MOBILE ≤ 480px
+   ============================================================ */
+
+/* ---------- TABLET (до 900px) ---------- */
+@media (max-width: 900px) {
+  .favorites-grid,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .favorites-quote { margin-top: 1rem; }
+  .moods-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: clamp(2.5rem, 10vw, 6rem); }
+  .site-nav ul { gap: 1rem; }
+  .site-nav a { font-size: 0.78rem; }
+  .header-inner { gap: 0.8rem; }
+  .section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .slider { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- MOBILE (до 480px) ---------- */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0.7rem 0;
+    gap: 0.5rem;
+  }
+  .logo-text { display: none; }
+
+  .site-nav { width: 100%; order: 3; }
+  .site-nav ul {
+    gap: 0.5rem;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.3rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav a { font-size: 0.72rem; white-space: nowrap; }
+
+  .theme-btn { padding: 0.35rem 0.55rem; font-size: 0.68rem; }
+  .theme-btn span { display: none; }
+
+  .hero { padding: 2rem 0 2rem; }
+  .hero-meta { flex-direction: column; gap: 0.25rem; }
+  .hero-title { font-size: clamp(2.2rem, 14vw, 4rem); }
+  .hero-lead { font-size: 1rem; margin-bottom: 1.5rem; }
+  .contact-link { font-size: 1.05rem; }
+  .hero-tags { gap: 0.4rem; }
+  .tag { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+
+  .moods-grid { grid-template-columns: 1fr; }
+
+  .data-table th, .data-table td {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .data-table { min-width: 440px; }
+
+  .movies-list a {
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    padding: 1rem 0;
+  }
+  .movie-year {
+    grid-column: 2;
+    color: var(--ink-soft); font-size: 0.75rem;
+    margin-top: -0.3rem;
+  }
+
+  .slider { aspect-ratio: 3 / 4; }
+  .slider-btn { width: 2.2rem; height: 2.2rem; font-size: 1.3rem; }
+  .slider-btn--prev { left: 0.5rem; }
+  .slider-btn--next { right: 0.5rem; }
+  .slider-dots { bottom: 0.5rem; }
+  .slider-dot { width: 0.55rem; height: 0.55rem; }
+  .slide figcaption { font-size: 0.72rem; padding: 0.6rem 0.8rem; }
+
+  .location-facts { grid-template-columns: 1fr; }
+  .location-facts li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .location-map { aspect-ratio: 1 / 1; }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

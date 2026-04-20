@@ -1,0 +1,162 @@
+/* ============================================
+   PROJECT PAGE — 3D SAVINGS CALCULATOR
+   Доповнює style.css
+   ============================================ */
+
+.project-hero {
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 2px solid var(--line);
+}
+.project-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 10vw, 7rem);
+  line-height: 1; margin: 1rem 0;
+  letter-spacing: -0.03em;
+}
+.project-title-accent { color: var(--accent); font-style: italic; font-weight: 400; }
+.project-lead {
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--ink-soft);
+}
+
+/* -- КОМПОНУВАННЯ: сцена + панель ------------- */
+.project-main {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+/* -- 3D-СЦЕНА --------------------------------- */
+.scene-wrap {
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--card);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.scene {
+  width: 100%;
+  min-height: 420px;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--card) 100%);
+  position: relative;
+}
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene-hint {
+  padding: 0.7rem 1rem;
+  border-top: 2px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-align: center;
+  background: var(--bg-alt);
+}
+.mono { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.03em; }
+
+/* -- ПАНЕЛЬ ІНПУТІВ --------------------------- */
+.calc-panel {
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--card);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.calc-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem; font-weight: 900;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--line);
+}
+.calc-field {
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.calc-field > span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.calc-field input[type=number] {
+  font-family: var(--font-mono);
+  font-size: 1.1rem; font-weight: 700;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.calc-field input[type=number]:focus {
+  outline: none; border-color: var(--accent);
+}
+.calc-field input[type=range] {
+  accent-color: var(--accent);
+  height: 2rem;
+}
+.calc-field output {
+  color: var(--accent); font-weight: 700;
+}
+
+/* -- РЕЗУЛЬТАТИ ------------------------------- */
+.calc-results {
+  border: 2px solid var(--line);
+  padding: 1rem 1.2rem;
+  background: var(--bg-alt);
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.result-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem;
+}
+.result-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem; text-transform: uppercase; color: var(--ink-soft);
+}
+.result-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.result-value--accent { color: var(--accent); font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+.calc-note {
+  font-size: 0.85rem; color: var(--ink-soft);
+  padding-top: 0.8rem; border-top: 1px dashed var(--ink-soft);
+}
+
+/* -- БЛОК "ПРО ПРОЄКТ" ------------------------ */
+.project-about {
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3rem);
+  border-top: 2px solid var(--line);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.about-grid h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+.about-grid p { margin-bottom: 1rem; color: var(--ink-soft); }
+.about-grid em { color: var(--ink); font-style: italic; font-weight: 600; }
+.tech-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.tech-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.tech-list .mono { color: var(--accent); }
+
+/* -- АДАПТИВ ---------------------------------- */
+@media (max-width: 1024px) {
+  .project-main, .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .scene { min-height: 320px; aspect-ratio: 1 / 1; }
+}

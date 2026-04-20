@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор накопичень — мій проєкт з 3D-візуалізацією зростання заощаджень через Three.js.">
+  <title>Проєкт · Калькулятор накопичень 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Manrope:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/project.css">
+</head>
+<body class="light">
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">personal.page</span>
+      </a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">← Назад на головну</a></li>
+        </ul>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Перемикач теми">
+        <button type="button" id="btn-light" class="theme-btn is-active" aria-pressed="true">☀ Світла</button>
+        <button type="button" id="btn-dark" class="theme-btn" aria-pressed="false">☾ Темна</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="project-hero">
+      <div class="container">
+        <span class="eyebrow" style="color: var(--accent);">Проєкт · Finance × 3D</span>
+        <h1 class="project-title">3D-<span class="project-title-accent">калькулятор</span></h1>
+        <p class="project-lead">
+          Інтерактивна модель зростання накопичень у часі. Кожний стовпчик — це рік. Висота пропорційна накопиченій сумі з урахуванням складних відсотків. Обертай модель мишею.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-main container">
+
+      <!-- 3D-сцена -->
+      <div class="scene-wrap">
+        <div id="scene" class="scene" aria-label="3D-візуалізація портфеля"></div>
+        <div class="scene-hint">
+          <span class="mono">← тягніть мишею для обертання · scroll для масштабу →</span>
+        </div>
+      </div>
+
+      <!-- Інпути -->
+      <aside class="calc-panel">
+        <h2 class="calc-title">Параметри</h2>
+
+        <label class="calc-field">
+          <span>Початкова сума, ₴</span>
+          <input type="number" id="i-initial" value="50000" min="0" step="1000">
+        </label>
+
+        <label class="calc-field">
+          <span>Щомісячний внесок, ₴</span>
+          <input type="number" id="i-monthly" value="15000" min="0" step="500">
+        </label>
+
+        <label class="calc-field">
+          <span>Дохідність (YTM), %</span>
+          <input type="number" id="i-rate" value="17.15" min="0" max="50" step="0.05">
+        </label>
+
+        <label class="calc-field">
+          <span>Горизонт, років</span>
+          <input type="range" id="i-years" value="5" min="1" max="10" step="1">
+          <output id="o-years" class="mono">5 р.</output>
+        </label>
+
+        <div class="calc-results">
+          <div class="result-row">
+            <span class="result-label">Усього внесено</span>
+            <span class="result-value mono" id="r-invested">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Фінальна сума</span>
+            <span class="result-value result-value--accent mono" id="r-final">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Чистий дохід</span>
+            <span class="result-value mono" id="r-profit">—</span>
+          </div>
+        </div>
+
+        <p class="calc-note">
+          Модель спрощена: припускається реінвестування відсотків за тією самою ставкою без урахування податків, комісій та інфляції. Це навчальний калькулятор, не фінансова рекомендація.
+        </p>
+      </aside>
+
+    </section>
+
+    <section class="project-about container">
+      <div class="about-grid">
+        <div>
+          <h2>Про проєкт</h2>
+          <p>
+            Я обрала тему фінансових розрахунків, бо поєднання математики та візуалізації завжди здавалося мені цікавим. Звичайні таблиці важко читати, тоді як 3D-графік дозволяє буквально <em>побачити</em>, як невеликі щомісячні внески та сила складних відсотків перетворюються на великі суми з роками.
+          </p>
+          <p>
+            Стек: <span class="mono">HTML · CSS · vanilla JavaScript · Three.js (r128)</span>. Без фреймворків, без бандлерів — усе вантажиться з CDN.
+          </p>
+        </div>
+        <div>
+          <h2>Технічні деталі</h2>
+          <ul class="tech-list">
+            <li><span class="mono">01</span> Three.js сцена з OrthographicCamera не використовується — замість неї PerspectiveCamera з OrbitControls.</li>
+            <li><span class="mono">02</span> Кожен рік — це BoxGeometry, висота якого пропорційна накопиченій сумі.</li>
+            <li><span class="mono">03</span> Градієнт кольору від холодного (початок) до теплого (кінець) — через HSL-інтерполяцію.</li>
+            <li><span class="mono">04</span> Ресайз обробляється через ResizeObserver для ідеальної адаптивності.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 · Катерина Андрейко</p>
+      <p><a href="index.html">← Повернутись на головну сторінку</a></p>
+    </div>
+  </footer>
+
+  <!-- Three.js з CDN — зафіксована версія r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls окремо (не входить в ядро r128) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script src="js/theme.js"></script>
+  <script src="js/ovdp-3d.js"></script>
+</body>
+</html>
